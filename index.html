@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BCM Mickey FEEDBACK ASSISTANT</title>
+<title>BCM Mickey FEEDBACK ASSISTANT v3</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -148,6 +148,7 @@ I usually spend my weekend with my family."></textarea>
 
 <section class="card">
   <h2><span class="icon blue">▤</span> 5. Generate Prompt for Feedback</h2>
+  <div class="small" style="margin:-6px 0 12px">v3: Free Talk grammar targets at least 3 corrections for 10-minute classes and at least 6 for 20-minute classes when genuinely supported; Teacher Summary removed.</div>
   <div class="small">This creates a detailed prompt using your lesson, student answers, pronunciation notes, and the BCM feedback rules.</div>
   <div class="buttons">
     <button class="primary" onclick="generate()">Generate Prompt</button>
@@ -281,31 +282,71 @@ Do NOT invent personality traits, confidence, motivation, preferences, interests
 If the answers do not support a nuance, do not mention it.
 
 NON-NEGOTIABLE SOURCE RULE
-For Free Talk, analyze ONLY the student's actual sentences.
-Never invent or assume a grammar mistake.
-Do not label natural English as wrong just to fill a quota.
+Use the student's actual answers/transcript as the primary evidence for grammar, fluency,
+and student-nuance analysis.
+For FREE TALK:
+- Analyze ONLY what the student actually said.
+- Do NOT correct the lesson script itself.
+- Do NOT invent, assume, or reconstruct grammar mistakes.
+- Do NOT label natural English as wrong just to fill the quota.
+- The Original line MUST be copied exactly from the student's actual answer/transcript.
+- If the student's sentence is grammatically correct but slightly unnatural, do NOT force it
+  into the GRAMMAR section. Consider it under FLUENCY instead.
+For SCRIPT / GUIDE QUESTIONS:
+- Still prioritize the student's actual answers when identifying genuine errors.
+- Use the lesson content only as supporting context or a source for useful vocabulary.
 Speech recognition may contain errors; use context cautiously and do not turn obvious transcription
 artifacts into student mistakes.
 
 A. GRAMMAR
-CLASS-LENGTH LIMIT:
-- For a 10-minute class: provide a maximum of 3 genuine grammar corrections.
-- For a 20-minute class: provide a maximum of 6 genuine grammar corrections.
-If there are fewer genuine errors than the limit, give only the genuine errors.
-Never manufacture additional errors.
+CLASS-LENGTH REQUIREMENT:
+- For a 10-minute class: provide AT LEAST 3 genuine grammar corrections when 3 or more
+  correctable grammar issues are supported by the student's actual answers/transcript.
+- For a 20-minute class: provide AT LEAST 6 genuine grammar corrections when 6 or more
+  correctable grammar issues are supported by the student's actual answers/transcript.
+- Do NOT stop at 1 or 2 corrections when additional genuine corrections are available.
+- Review ALL student sentences carefully and identify as many genuine grammar issues as
+  the class-length target allows.
+- Never manufacture, exaggerate, or invent errors just to reach the target.
+- If the student's actual language contains fewer genuine grammar errors than the target,
+  provide only the genuine errors that are actually supported.
+- The target is a MINIMUM when enough genuine errors exist, not permission to invent errors.
 
-For each:
-Original: [student's actual sentence]
-Better: [corrected sentence with **double asterisks** around every changed word or phrase]
+FREE TALK GRAMMAR RULE — IMPORTANT
+When CLASS TYPE is Free Talk, you MUST review ALL of the student's actual sentences and
+look for enough genuine grammar corrections to meet the class-length target:
+- 10-minute class: aim for at least 3 genuine corrections when supported by the student's language.
+- 20-minute class: aim for at least 6 genuine corrections when supported by the student's language.
+Do not stop after finding only one error if other genuine errors are present.
+
+You MUST use the following format for EVERY genuine grammar correction found in the student's
+actual answers. This format applies even when the lesson content is a prepared script or topic.
+The student's actual language is always the source.
+
+Original: [COPY THE STUDENT'S ACTUAL SENTENCE EXACTLY]
+Better: [corrected sentence with **double asterisks** around EVERY changed word or phrase]
 Similar: [natural paraphrase with the same meaning]
 Category: [specific grammar category]
 Reason: [brief explanation]
 
-Possible categories: tense, preposition, conjunction, article, subject-verb agreement,
-verb form, singular/plural, word order, pronoun, countability, modal, comparative, etc.
-
-If there are no genuine grammar errors:
+IMPORTANT:
+- Never rewrite the Original sentence.
+- Never put a lesson-script sentence in Original.
+- The Better sentence must preserve the student's intended meaning.
+- Put **double asterisks** around every changed word or phrase in Better.
+- Do not bold words that did not change.
+- If a sentence has no genuine grammar error, do not include it.
+- If there are no genuine grammar errors, write exactly:
 No clear grammar error was identified from the student's actual language.
+
+Possible categories: tense, preposition, conjunction, article, subject-verb agreement,
+verb form, singular/plural, word order, pronoun, countability, modal, comparative,
+parallel structure, sentence structure, etc.
+
+FOR SCRIPT / GUIDE QUESTIONS
+Use the same Original / Better / Similar / Category / Reason format when correcting
+the student's actual answers. Never treat the lesson script itself as the student's
+grammar error.
 
 B. VOCABULARY / PRONUNCIATION
 CLASS-LENGTH LIMIT:
@@ -345,10 +386,6 @@ No quotation marks. No asterisks.
 Always end EXACTLY with:
 I've shared my notes with your next teacher so please check UFIT. Have a great day and talk to you next time!
 
-E. TEACHER SUMMARY
-Give a concise high-level summary of the student's performance.
-Include only student nuances supported by the actual answers.
-
 LESSON CONTENT
 ${lesson||'[No lesson content supplied]'}
 
@@ -362,8 +399,7 @@ Return these sections in order:
 1. GRAMMAR
 2. VOCABULARY / PRONUNCIATION
 3. FLUENCY
-4. ORAL FEEDBACK
-5. TEACHER SUMMARY`;
+4. ORAL FEEDBACK`;
 
   $('output').textContent=prompt;
   window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
